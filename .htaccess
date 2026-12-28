@@ -1,0 +1,6 @@
+# Mboté Gestion — redirection racine vers public/
+Options -Indexes
+DirectoryIndex index.php
+
+# Interdit l'accès web aux dossiers de configuration, modèle de données et code applicatif
+RedirectMatch 403 ^/mbote-gestion/(app|config|database|tests|docs)(/.*)?$

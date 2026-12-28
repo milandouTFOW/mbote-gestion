@@ -1,0 +1,27 @@
+# ---------------------------------------------------------------------
+#  Mboté Gestion — fichiers exclus du dépôt Git
+# ---------------------------------------------------------------------
+
+# Photos de produits téléversées par les utilisateurs (créées à la volée)
+public/uploads/produits/*
+!public/uploads/produits/.gitkeep
+
+# Journaux, fichiers temporaires et sauvegardes locales
+*.log
+*.tmp
+*.bak
+*.old
+*.swp
+*~
+tests/_out/
+*_out.txt
+
+# Système d'exploitation
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Éditeurs / IDE
+.idea/
+.vscode/
+*.sublime-*
