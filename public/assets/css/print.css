@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Mboté Gestion — Feuille de style d'impression
+   - .ticket : reçus de vente et de remboursement (ticket thermique 80 mm)
+   - .sheet  : rapports A4 (export PDF via « Enregistrer en PDF » du navigateur)
+   ========================================================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #E9EEF6; color: #111; font-family: 'Segoe UI', 'Plus Jakarta Sans', Arial, sans-serif; font-size: 12px; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+img { max-width: 100%; }
+a { color: inherit; }
+
+/* ---------- Barre d'outils écran (masquée à l'impression) ---------- */
+.print-toolbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; background: #011F65; color: #fff; }
+.print-toolbar a, .print-toolbar button { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 15px; border-radius: 10px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none; border: 1px solid rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .08); color: #fff; }
+.print-toolbar .pt-primary { background: #2078CF; border-color: #2078CF; }
+.print-toolbar a:hover, .print-toolbar button:hover { background: rgba(255, 255, 255, .18); }
+.print-toolbar .pt-hint { font-size: 11px; color: rgba(255, 255, 255, .6); width: 100%; text-align: center; }
+.print-toolbar svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ==========================================================================
+   TICKET 80 mm (reçus)
+   ========================================================================== */
+.ticket { width: 80mm; max-width: 100%; margin: 20px auto 30px; background: #fff; padding: 7mm 5.5mm 8mm; box-shadow: 0 12px 34px -18px rgba(2, 12, 71, .4); color: #111; font-size: 11px; }
+.ticket-head { text-align: center; margin-bottom: 8px; }
+.ticket-logo { display: block; height: 22px; width: auto; margin: 0 auto 8px; }
+.ticket-shop { font-weight: 800; font-size: 15px; letter-spacing: -.01em; line-height: 1.2; }
+.ticket-muted { color: #555; font-size: 10.5px; line-height: 1.45; }
+.ticket-sep { border: none; border-top: 1px dashed #8A8F9C; margin: 8px 0; }
+.ticket-sep.double { border-top: 1.5px solid #111; }
+.ticket-title { text-align: center; font-weight: 800; letter-spacing: .16em; font-size: 11.5px; margin: 2px 0 1px; }
+.ticket-num { text-align: center; font-weight: 800; font-size: 14px; letter-spacing: .02em; }
+.ticket-meta { display: flex; justify-content: space-between; gap: 10px; font-size: 10.5px; padding: 1.5px 0; }
+.ticket-meta span:first-child { color: #555; }
+.ticket-meta b { font-weight: 700; text-align: right; }
+.ticket-table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+.ticket-table th { text-align: left; font-size: 9px; text-transform: uppercase; letter-spacing: .08em; color: #555; padding: 0 0 4px; border-bottom: 1px solid #111; }
+.ticket-table th:nth-child(2), .ticket-table td:nth-child(2) { text-align: center; white-space: nowrap; }
+.ticket-table th:nth-child(3), .ticket-table td:nth-child(3) { text-align: right; white-space: nowrap; }
+.ticket-table td { padding: 4px 0; border-bottom: 1px dotted #C9CCD4; vertical-align: top; }
+.ticket-table td:first-child { padding-right: 6px; }
+.ticket-table td small { display: block; color: #666; font-size: 9px; }
+.ticket-table tr:last-child td { border-bottom: none; }
+.ticket-total { display: flex; justify-content: space-between; align-items: baseline; font-weight: 800; font-size: 14px; padding: 3px 0 5px; }
+.ticket-line { display: flex; justify-content: space-between; gap: 10px; font-size: 10.5px; padding: 1.5px 0; }
+.ticket-line b { font-weight: 800; }
+.ticket-line.due { font-weight: 800; font-size: 12px; }
+.ticket-stamp { margin: 8px 0 2px; border: 2px solid #C8373E; color: #C8373E; text-align: center; font-weight: 800; letter-spacing: .14em; padding: 4px; border-radius: 4px; font-size: 11px; }
+.ticket-msg { text-align: center; font-size: 11px; font-weight: 700; margin-top: 8px; }
+.ticket-foot { text-align: center; font-size: 9.5px; color: #555; margin-top: 8px; line-height: 1.5; }
+.ticket-sign { margin-top: 10px; font-size: 10px; color: #333; }
+
+/* ==========================================================================
+   RAPPORT A4
+   ========================================================================== */
+.sheet { width: 210mm; max-width: 100%; margin: 20px auto 34px; background: #fff; padding: 13mm 13mm 12mm; box-shadow: 0 12px 34px -18px rgba(2, 12, 71, .4); color: #111; font-size: 11.5px; }
+.sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 10px; border-bottom: 2px solid #011F65; }
+.sheet-head img { height: 26px; width: auto; display: block; margin-bottom: 6px; }
+.sheet-shop b { display: block; font-size: 14px; font-weight: 800; }
+.sheet-shop span { display: block; color: #444; font-size: 10.5px; }
+.sheet-head-right { text-align: right; font-size: 10.5px; color: #444; }
+.sheet-head-right b { display: block; color: #011F65; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
+.sheet-title { font-size: 17px; font-weight: 800; letter-spacing: -.02em; margin: 14px 0 2px; }
+.sheet-sub { color: #555; font-size: 11px; margin-bottom: 12px; }
+.sheet-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+.sheet-kpi { border: 1px solid #D8DEEA; border-radius: 8px; padding: 8px 10px; background: #F7F9FD; }
+.sheet-kpi span { display: block; font-size: 9.5px; text-transform: uppercase; letter-spacing: .07em; color: #555; font-weight: 700; }
+.sheet-kpi b { display: block; font-size: 14px; font-weight: 800; margin-top: 2px; }
+.sheet-kpi.neg b { color: #9E252B; }
+.sheet h2 { font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #011F65; margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #D8DEEA; }
+.sheet-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sheet table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+.sheet th { text-align: left; font-size: 9px; text-transform: uppercase; letter-spacing: .07em; color: #555; padding: 4px 6px; border-bottom: 1.5px solid #011F65; background: #F3F6FB; }
+.sheet td { padding: 4px 6px; border-bottom: 1px solid #E3E8F1; vertical-align: top; }
+.sheet th.num, .sheet td.num { text-align: right; white-space: nowrap; }
+.sheet tfoot td { font-weight: 800; border-top: 1.5px solid #011F65; border-bottom: none; }
+.sheet p.note { font-size: 10px; color: #555; margin-top: 8px; line-height: 1.5; }
+.sheet-chart { display: flex; align-items: flex-end; gap: 4px; height: 110px; padding: 8px 4px 0; border-bottom: 1.5px solid #011F65; margin-bottom: 4px; }
+.sheet-chart .sc-col { flex: 1; min-width: 6px; display: flex; align-items: flex-end; justify-content: center; gap: 2px; height: 100%; }
+.sheet-chart .sc-bar { width: 46%; max-width: 16px; border-radius: 3px 3px 0 0; }
+.sheet-chart .sc-ca { background: #0E4EB2; }
+.sheet-chart .sc-marge { background: #8FC2FF; }
+.sheet-chart-labels { display: flex; gap: 4px; padding: 2px 4px 0; font-size: 8.5px; color: #555; }
+.sheet-chart-labels span { flex: 1; min-width: 6px; text-align: center; overflow: hidden; white-space: nowrap; }
+.sheet-legend { display: flex; gap: 14px; font-size: 9.5px; color: #555; margin-top: 4px; align-items: center; }
+.sheet-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; }
+.sheet-foot { margin-top: 18px; padding-top: 8px; border-top: 1px solid #D8DEEA; display: flex; justify-content: space-between; gap: 12px; font-size: 9.5px; color: #666; }
+
+/* ==========================================================================
+   RÈGLES D'IMPRESSION
+   ========================================================================== */
+@media print {
+  html, body { background: #fff; }
+  .no-print, .print-toolbar { display: none !important; }
+  .ticket { width: 100%; max-width: none; margin: 0; padding: 0; box-shadow: none; }
+  .sheet { width: auto; max-width: none; margin: 0; padding: 0; box-shadow: none; }
+  .sheet h2, .sheet-kpis, .sheet-chart { break-inside: avoid; }
+  .sheet table { break-inside: auto; }
+  .sheet tr { break-inside: avoid; }
+}
