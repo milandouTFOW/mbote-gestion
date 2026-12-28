@@ -4,6 +4,8 @@
 
 Projet de fin de semestre — **Programmation Web 2 (PW2)**, Institut Bantu de Technologie (IBanT), Licence 2 – Développement Web, année académique **2026 – 2027**.
 
+**Dépôt GitHub :** <https://github.com/milandouTFOW/mbote-gestion>
+
 > Application **100 % fonctionnelle et autonome** : HTML5/CSS3/JS + PHP 8 (MVC maison, PDO) + MariaDB. Aucun framework, aucun Composer, aucun CDN : Bootstrap 5.3.3, les polices et les icônes sont servis localement.
 
 ---
@@ -326,13 +328,13 @@ C:\xampp\php\php.exe tests\test_http.php "http://localhost:8080/index.php"
 | Livrable | Fichier / emplacement |
 |---|---|
 | **L1** — Dossier d'analyse et de conception | `docs/L1_Analyse_et_conception.md` (contexte, acteurs, cas d'utilisation, dictionnaire de données, MCD, MLD, maquettes) |
-| **L2** — Code source + README | dossier `mbote-gestion/` (dépôt Git local initialisé), `README.md` |
+| **L2** — Code source + README | dépôt GitHub : <https://github.com/milandouTFOW/mbote-gestion> (branche `main`), `README.md` |
 | **L3** — Script SQL + jeu de données | `database/schema.sql`, `database/seed.sql`, `database/seed.php`, décrit dans `docs/L3_Jeu_de_donnees.md` |
 | **L4** — Manuel d'utilisation illustré | `docs/L4_Manuel_utilisation.md` + `docs/captures/` (29 captures) |
 | **L5** — Soutenance | `docs/L5_Soutenance.md` (plan de présentation 15 min, scénario de démonstration, questions/réponses) |
-| **Archive de remise** | `D:\projet-site\livrables\PW2_Groupe1_MboteGestion.zip` |
+| **Archive de remise** | `D:\projet-site\livrables\PW2_Groupe1_MboteGestion.zip` (également jointe à la release GitHub `v1.0`) |
 
-> ℹ️ **Numéro de groupe** : le numéro définitif du groupe n'était pas connu lors de la préparation de l'archive ; le nom générique `PW2_Groupe1_MboteGestion.zip` doit être renommé `PW2_Groupe<N°>_MboteGestion.zip` avant la remise. Le lien du dépôt Git est à créer sur la plateforme de l'IBanT (GitHub/GitLab) à partir du dépôt local, puis à communiquer à l'enseignant.
+> ℹ️ **Numéro de groupe** : le numéro définitif du groupe n'était pas connu lors de la préparation de l'archive ; le nom générique `PW2_Groupe1_MboteGestion.zip` doit être renommé `PW2_Groupe<N°>_MboteGestion.zip` avant la remise. Le dépôt GitHub est public : le lien peut être communiqué directement à l'enseignant.
 
 ---
 
