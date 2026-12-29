@@ -262,38 +262,38 @@
     const pts = data.map((d, i) => [x(i), y(d.v)]);
 
     let html = '<defs><linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="#2078CF" stop-opacity=".30"/>' +
-      '<stop offset="100%" stop-color="#2078CF" stop-opacity="0"/>' +
+      '<stop offset="0%" stop-color="#0E4EB2" stop-opacity=".14"/>' +
+      '<stop offset="100%" stop-color="#0E4EB2" stop-opacity="0"/>' +
       '</linearGradient></defs>';
 
     // Grille + graduations de l'axe Y (5 lignes)
     [0, 0.25, 0.5, 0.75, 1].forEach((k) => {
       const v = max * k;
       const yy = y(v);
-      html += '<line x1="' + left + '" y1="' + yy.toFixed(1) + '" x2="' + right + '" y2="' + yy.toFixed(1) + '" stroke="#E9F0FA" stroke-width="1" stroke-dasharray="' + (k === 0 ? '0' : '4 5') + '"/>';
-      html += '<text x="' + (left - 10) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#8D96AD">' + (k === 0 ? '0' : esc(court(v))) + '</text>';
+      html += '<line x1="' + left + '" y1="' + yy.toFixed(1) + '" x2="' + right + '" y2="' + yy.toFixed(1) + '" stroke="#E6E8ED" stroke-width="1" stroke-dasharray="' + (k === 0 ? '0' : '3 4') + '"/>';
+      html += '<text x="' + (left - 10) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="500" fill="#8B94A3">' + (k === 0 ? '0' : esc(court(v))) + '</text>';
     });
 
     // Aire + courbe
     const line = smoothPath(pts);
     const area = line + ' L' + pts[n - 1][0].toFixed(1) + ',' + bottom + ' L' + pts[0][0].toFixed(1) + ',' + bottom + ' Z';
     html += '<path d="' + area + '" fill="url(#revGrad)"/>';
-    html += '<path d="' + line + '" fill="none" stroke="#0E4EB2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+    html += '<path d="' + line + '" fill="none" stroke="#0E4EB2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
 
     // Repère vertical du jour
     const last = pts[n - 1];
-    html += '<line x1="' + last[0].toFixed(1) + '" y1="' + top + '" x2="' + last[0].toFixed(1) + '" y2="' + bottom + '" stroke="#B9D5F6" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    html += '<line x1="' + last[0].toFixed(1) + '" y1="' + top + '" x2="' + last[0].toFixed(1) + '" y2="' + bottom + '" stroke="#C9D1DB" stroke-width="1" stroke-dasharray="3 4"/>';
 
     // Points + libellés des jours
     pts.forEach((p, i) => {
       const isToday = !!data[i].today;
-      html += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (isToday ? 6 : 4) + '" fill="#fff" stroke="' + (isToday ? '#0E4EB2' : '#345BB5') + '" stroke-width="' + (isToday ? 3 : 2) + '"/>';
-      html += '<text x="' + ((isToday ? p[0] + 10 : p[0])).toFixed(1) + '" y="182" text-anchor="' + (isToday ? 'end' : 'middle') + '" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="' + (isToday ? '800' : '600') + '" fill="' + (isToday ? '#0E4EB2' : '#7D8AA6') + '">' + esc(data[i].label || '') + '</text>';
+      html += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (isToday ? 5 : 3.5) + '" fill="#fff" stroke="' + (isToday ? '#0E4EB2' : '#7C93B8') + '" stroke-width="' + (isToday ? 2.5 : 1.8) + '"/>';
+      html += '<text x="' + ((isToday ? p[0] - 4 : p[0])).toFixed(1) + '" y="182" text-anchor="' + (isToday ? 'end' : 'middle') + '" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="' + (isToday ? '700' : '500') + '" fill="' + (isToday ? '#0E4EB2' : '#8B94A3') + '">' + esc(data[i].label || '') + '</text>';
     });
 
     // Infobulle du dernier point (aujourd'hui)
     const lastD = data[n - 1];
-    const tipW = 146, tipH = 44;
+    const tipW = 146, tipH = 42;
     let tipX = last[0] - tipW - 12;
     if (tipX < left + 2) tipX = last[0] + 12;
     if (tipX + tipW > W - 2) tipX = W - 2 - tipW;
@@ -301,9 +301,9 @@
     if (tipY < 2) tipY = last[1] + 14;
     if (tipY + tipH > H - 2) tipY = H - 2 - tipH;
     html += '<g>' +
-      '<rect x="' + tipX.toFixed(1) + '" y="' + tipY.toFixed(1) + '" width="' + tipW + '" height="' + tipH + '" rx="11" fill="#04267A"/>' +
-      '<text x="' + (tipX + 12).toFixed(1) + '" y="' + (tipY + 17).toFixed(1) + '" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="#B9D5F6" letter-spacing=".3">' + esc(lastD.today ? 'Aujourd’hui · en cours' : (lastD.label || '')) + '</text>' +
-      '<text x="' + (tipX + 12).toFixed(1) + '" y="' + (tipY + 34).toFixed(1) + '" font-family="Sora, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">' + esc(fmt(lastD.v) + ' FCFA') + '</text>' +
+      '<rect x="' + tipX.toFixed(1) + '" y="' + tipY.toFixed(1) + '" width="' + tipW + '" height="' + tipH + '" rx="8" fill="#1F2937"/>' +
+      '<text x="' + (tipX + 12).toFixed(1) + '" y="' + (tipY + 16).toFixed(1) + '" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" fill="#C9D1DB">' + esc(lastD.today ? 'Aujourd’hui' : (lastD.label || '')) + '</text>' +
+      '<text x="' + (tipX + 12).toFixed(1) + '" y="' + (tipY + 32).toFixed(1) + '" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">' + esc(fmt(lastD.v) + ' FCFA') + '</text>' +
       '</g>';
 
     svg.innerHTML = html;
@@ -315,9 +315,9 @@
     opts = opts || {};
     const r = opts.r || 62, stroke = opts.stroke || 18, gap = opts.gap || 10;
     const C = 2 * Math.PI * r;
-    const clean = segments.map((s) => ({ v: Math.max(0, Number(s.v) || 0), color: s.color || '#64748B' }));
+    const clean = segments.map((s) => ({ v: Math.max(0, Number(s.v) || 0), color: s.color || '#9AA3B2' }));
     const total = clean.reduce((sum, s) => sum + s.v, 0);
-    let html = '<circle cx="80" cy="80" r="' + r + '" fill="none" stroke="#EEF2F8" stroke-width="' + stroke + '"/>';
+    let html = '<circle cx="80" cy="80" r="' + r + '" fill="none" stroke="#ECEFF3" stroke-width="' + stroke + '"/>';
     if (total > 0) {
       let offset = 0;
       clean.forEach((s) => {

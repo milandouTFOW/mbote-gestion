@@ -46,8 +46,7 @@ $ylabels = [$court($axeMax), $court((int) ($axeMax * 0.75)), $court((int) ($axeM
 $largeurMin = max(100, count($serie) * 46);
 $pasLabel = count($serie) > 20 ? 2 : 1; // un label sur deux quand la période est longue (30 jours)
 
-$modeColors = ['especes' => '#0E4EB2', 'mobile' => '#2078CF', 'credit' => '#B45309'];
-$modeBg = ['especes' => ['var(--brand-100)', 'var(--brand-700)'], 'mobile' => ['var(--blue-bg)', 'var(--blue-ink)'], 'credit' => ['var(--violet-bg)', 'var(--violet-ink)']];
+$modeColors = ['especes' => '#1F4E9C', 'mobile' => '#7FA6DC', 'credit' => '#C2842A'];
 $totalModes = array_sum(array_map(static fn ($m) => (int) $m['ca'], $modes));
 $donutModes = array_map(static fn ($m) => ['v' => (int) $m['ca'], 'color' => $modeColors[$m['mode']] ?? '#64748B'], $modes);
 
@@ -106,47 +105,36 @@ $estActif = static fn (string $d, string $f): bool => $debut === $d && $fin === 
 
   <!-- ============ Indicateurs clés ============ -->
   <div class="kpi-grid">
-    <article class="card kpi tone-green">
-      <div class="kpi-top">
-        <span class="kpi-label">Chiffre d'affaires</span>
-        <span class="kpi-ico"><?= icone('wallet') ?></span>
-      </div>
+    <article class="card kpi">
+      <div class="kpi-top"><span class="kpi-label">Chiffre d'affaires</span></div>
       <div class="kpi-value"><?= e(num($ca)) ?> <small>FCFA</small></div>
       <div class="kpi-foot">
-        <span class="badge badge-green"><span class="dot"></span> <?= $nbVentes ?> vente<?= $nbVentes > 1 ? 's' : '' ?></span>
-        <?= (int) $resume['nb_comptant'] ?> comptant · <?= (int) $resume['nb_credit'] ?> crédit
+        <span><b><?= $nbVentes ?></b> vente<?= $nbVentes > 1 ? 's' : '' ?></span> ·
+        <span><?= (int) $resume['nb_comptant'] ?> comptant</span> ·
+        <span><?= (int) $resume['nb_credit'] ?> crédit</span>
       </div>
     </article>
 
-    <article class="card kpi tone-blue">
-      <div class="kpi-top">
-        <span class="kpi-label">Marge brute</span>
-        <span class="kpi-ico"><?= icone('trend-up') ?></span>
-      </div>
+    <article class="card kpi">
+      <div class="kpi-top"><span class="kpi-label">Marge brute</span></div>
       <div class="kpi-value"><?= e(num($marge)) ?> <small>FCFA</small></div>
       <div class="kpi-foot">
-        <span class="badge badge-blue"><span class="dot"></span> <?= $margePct ?> % du CA</span>
-        <?= (int) $resume['articles'] ?> article<?= (int) $resume['articles'] > 1 ? 's' : '' ?> vendu<?= (int) $resume['articles'] > 1 ? 's' : '' ?>
+        <span><b><?= $margePct ?> %</b> du CA</span> ·
+        <span><?= (int) $resume['articles'] ?> article<?= (int) $resume['articles'] > 1 ? 's' : '' ?> vendu<?= (int) $resume['articles'] > 1 ? 's' : '' ?></span>
       </div>
     </article>
 
-    <article class="card kpi tone-amber">
-      <div class="kpi-top">
-        <span class="kpi-label">Dépenses</span>
-        <span class="kpi-ico"><?= icone('receipt') ?></span>
-      </div>
+    <article class="card kpi">
+      <div class="kpi-top"><span class="kpi-label">Dépenses</span></div>
       <div class="kpi-value"><?= e(num($depenses)) ?> <small>FCFA</small></div>
       <div class="kpi-foot">
-        <span class="badge badge-amber"><span class="dot"></span> <?= $depPct ?> % du CA</span>
+        <span><b><?= $depPct ?> %</b> du CA</span>
         <a class="link" href="<?= e(url('depenses', 'index', ['date_debut' => $debut, 'date_fin' => $fin])) ?>">Détail <?= icone('chev-right') ?></a>
       </div>
     </article>
 
-    <article class="card kpi tone-violet">
-      <div class="kpi-top">
-        <span class="kpi-label">Bénéfice net</span>
-        <span class="kpi-ico"><?= icone('circle-check') ?></span>
-      </div>
+    <article class="card kpi">
+      <div class="kpi-top"><span class="kpi-label">Bénéfice net</span></div>
       <div class="kpi-value <?= $benefice < 0 ? 'benef-neg' : 'benef-pos' ?>"><?= e(num($benefice)) ?> <small>FCFA</small></div>
       <div class="kpi-foot">
         <?php if ($benefice >= 0): ?>
@@ -154,7 +142,7 @@ $estActif = static fn (string $d, string $f): bool => $debut === $d && $fin === 
         <?php else: ?>
           <span class="trend down"><?= icone('trend-down') ?> Déficitaire</span>
         <?php endif; ?>
-        Marge brute − dépenses (RG10)
+        <span>Marge brute − dépenses (RG10)</span>
       </div>
     </article>
   </div>
@@ -168,8 +156,8 @@ $estActif = static fn (string $d, string $f): bool => $debut === $d && $fin === 
           <div class="card-sub"><?= $nbJours <= 31 ? 'Par jour' : 'Par mois' ?> · <?= e(date_fr($debut)) ?> → <?= e(date_fr($fin)) ?></div>
         </div>
         <div class="chart-legend">
-          <span><i class="legend-dot" style="background:#0E4EB2"></i>Chiffre d'affaires</span>
-          <span><i class="legend-dot" style="background:#8FC2FF"></i>Marge brute</span>
+          <span><i class="legend-dot" style="background:#1F4E9C"></i>Chiffre d'affaires</span>
+          <span><i class="legend-dot" style="background:#A9C3E8"></i>Marge brute</span>
         </div>
       </div>
 
@@ -214,9 +202,8 @@ $estActif = static fn (string $d, string $f): bool => $debut === $d && $fin === 
       <div class="card-head" style="margin-bottom:12px">
         <div>
           <div class="card-title">Top 5 des produits vendus</div>
-          <div class="card-sub">Classement par quantité vendue</div>
+          <div class="card-sub">Classement par quantité vendue · au <?= e(date_fr($fin)) ?></div>
         </div>
-        <span class="badge badge-green"><span class="dot"></span> <?= e(date_fr($fin)) ?></span>
       </div>
       <?php if ($topProduits): ?>
         <div class="rank-list">
@@ -267,10 +254,9 @@ $estActif = static fn (string $d, string $f): bool => $debut === $d && $fin === 
             <?php foreach ($modes as $m):
                 $mode = (string) $m['mode'];
                 $part = $totalModes > 0 ? (int) round((int) $m['ca'] / $totalModes * 100) : 0;
-                [$bg, $fg] = $modeBg[$mode] ?? ['#F0F3F8', '#4A5675'];
             ?>
               <div class="legend-row">
-                <span class="lg-ico" style="background:<?= e($bg) ?>;color:<?= e($fg) ?>"><?= icone(mode_icon($mode)) ?></span>
+                <span class="lg-ico"><?= icone(mode_icon($mode)) ?></span>
                 <div>
                   <div class="lg-name"><?= e(mode_label($mode)) ?></div>
                   <div class="lg-meta"><?= (int) $m['nb'] ?> vente<?= (int) $m['nb'] > 1 ? 's' : '' ?></div>
@@ -383,7 +369,7 @@ $estActif = static fn (string $d, string $f): bool => $debut === $d && $fin === 
       <div class="calc-row"><span>Marge brute (Σ marges des lignes — RG9)</span><b><?= e(fcfa($marge)) ?></b></div>
       <div class="calc-row"><span>− Dépenses d'exploitation</span><b>− <?= e(fcfa($depenses)) ?></b></div>
       <div class="calc-total"><span>= Bénéfice net (RG10)</span><b><?= e(num($benefice)) ?> <small>FCFA</small></b></div>
-      <div class="form-hint" style="color:rgba(255,255,255,.55);margin-top:10px"><?= icone('info') ?> Bénéfice net = marge brute − dépenses. Les ventes annulées et les remboursements annulés sont exclus des calculs.</div>
+      <div class="form-hint" style="margin-top:10px"><?= icone('info') ?> Bénéfice net = marge brute − dépenses. Les ventes annulées et les remboursements annulés sont exclus des calculs.</div>
     </article>
   </div>
 </section>

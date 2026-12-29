@@ -28,7 +28,7 @@ $nbProduits = count($produits);
       <p>Sélectionnez les produits, choisissez le mode de règlement puis validez la vente.</p>
     </div>
     <div class="head-actions">
-      <span class="badge badge-green" style="padding:7px 12px"><span class="dot"></span> Caisse ouverte · <?= $nbProduits ?> produit<?= $nbProduits > 1 ? 's' : '' ?> disponible<?= $nbProduits > 1 ? 's' : '' ?></span>
+      <span class="live-pill"><i></i> Caisse ouverte · <?= $nbProduits ?> produit<?= $nbProduits > 1 ? 's' : '' ?> disponible<?= $nbProduits > 1 ? 's' : '' ?></span>
       <a class="btn btn-ghost" href="<?= e(url('ventes', 'historique')) ?>"><?= icone('clock') ?> Dernières ventes</a>
     </div>
   </div>
@@ -87,12 +87,14 @@ $nbProduits = count($produits);
               <?php else: ?>
                 <div class="prod-fallback"><?= e($init) ?></div>
               <?php endif; ?>
-              <span class="stock-chip <?= e($chip) ?>"><?= $stock ?> en stock</span>
             </div>
             <h4 title="<?= e($p['designation']) ?>"><?= e($p['designation']) ?></h4>
             <div class="prod-cat"><?= e($p['categorie_nom']) ?> · <?= e($p['code']) ?></div>
             <div class="prod-bottom">
-              <span class="prod-price"><?= e(num($p['prix_vente'])) ?><small>FCFA</small></span>
+              <div class="prod-pricing">
+                <span class="prod-price"><?= e(num($p['prix_vente'])) ?><small>FCFA</small></span>
+                <span class="prod-stock <?= e($chip) ?>"><?= $stock ?> en stock</span>
+              </div>
               <span class="add-btn" aria-hidden="true"><?= icone('plus') ?></span>
             </div>
           </article>

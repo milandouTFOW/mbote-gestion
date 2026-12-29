@@ -74,12 +74,13 @@ De haut en bas :
 
 | Zone | Ce qu'elle montre |
 |---|---|
-| **4 indicateurs** | Chiffre d'affaires du jour (et comparaison avec la veille), nombre de ventes du jour, crédits en cours (montant et nombre de débiteurs), produits en alerte de seuil. |
-| **Évolution du chiffre d'affaires** | Courbe des 7 derniers jours ; le point du jour est mis en évidence. |
+| **4 indicateurs** | Chiffre d'affaires du jour (et comparaison avec la veille), nombre de ventes du jour, crédits en cours (montant et nombre de débiteurs), produits en alerte de seuil (avec lien **Voir le stock**). |
+| **Évolution du chiffre d'affaires** | Courbe des 7 derniers jours ; le point du jour est mis en évidence. En pied de carte : marge brute du jour et bénéfice net du jour (RG10). |
 | **Modes de règlement** | Répartition du CA du jour entre espèces, Mobile Money et crédit client (anneau + montants). |
 | **Dernières ventes** | Les 5 dernières ventes avec leur statut ; un clic sur l'œil ouvre le détail. |
-| **Objectif mensuel** | CA du mois par rapport à l'objectif fixé dans les paramètres, marge brute et bénéfice net du jour (RG10). |
-| **Produits à réapprovisionner** | Liste des produits dont le stock est inférieur ou égal au seuil d'alerte. |
+| **À surveiller** | Deux blocs côte à côte : **Produits à réapprovisionner** (stock inférieur ou égal au seuil d'alerte, lien **Voir le stock**) et **Crédits clients** (clients débiteurs et montants dus, lien vers Clients & crédits). |
+
+L'**objectif mensuel** n'occupe pas de carte sur le tableau de bord : il reste visible en permanence dans la barre latérale sous forme de jauge **Objectif du mois** (CA du mois, pourcentage atteint et reste à réaliser).
 
 Les boutons **Voir les rapports** et **Nouvelle vente** permettent d'accéder directement aux rapports ou à la caisse.
 
@@ -343,7 +344,7 @@ Menu **Fournisseurs** :
 
 ![Fournisseurs](captures/17-fournisseurs.png)
 
-- liste des fournisseurs avec téléphone, adresse, nombre d'approvisionnements et montant total acheté ;
+- liste des fournisseurs avec téléphone, adresse et colonne **Achats** (montant total acheté et nombre d'approvisionnements, cliquable pour filtrer l'historique sur ce fournisseur) ;
 - bouton **Nouveau fournisseur** ; actions : modifier, supprimer (refusée si le fournisseur a des approvisionnements) ;
 - recherche par nom, téléphone ou adresse.
 

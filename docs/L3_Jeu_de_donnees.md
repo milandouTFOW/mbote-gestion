@@ -402,7 +402,7 @@ Chaque ligne de vente a créé une sortie (345 lignes = 345 sorties), chaque lig
 | PRD-041 | Piles LR6 (lot de 4) | 2 | 6 |
 | PRD-036 | Allumettes (paquet de 10 boîtes) | 4 | 15 |
 
-Ces produits déclenchent la cloche et le badge rouge de la barre latérale (« Mouvements de stock ») ainsi que la liste « Produits à réapprovisionner » du tableau de bord.
+Ces produits déclenchent la cloche et le badge rouge de la barre latérale (« Mouvements de stock ») ainsi que le bloc « Produits à réapprovisionner » de la carte « À surveiller » du tableau de bord.
 
 ---
 

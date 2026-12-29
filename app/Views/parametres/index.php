@@ -62,7 +62,7 @@ $objectif = (int) ($boutique['objectif_mensuel'] ?? 0);
             <input class="field-box fcfa-input" id="bObjectif" name="objectif_mensuel" type="text" inputmode="numeric" value="<?= e($objectif) ?>" placeholder="0" autocomplete="off">
             <span class="suffix">FCFA</span>
           </div>
-          <div class="form-hint"><?= icone('zap') ?> Montant entier en FCFA (RG1). Sert à la carte « Objectif mensuel » du tableau de bord et à la barre latérale. 0 désactive l'objectif.</div>
+          <div class="form-hint"><?= icone('zap') ?> Montant entier en FCFA (RG1). Sert à la progression « Objectif du mois » affichée dans la barre latérale. 0 désactive l'objectif.</div>
         </div>
       </div>
 
@@ -82,7 +82,7 @@ $objectif = (int) ($boutique['objectif_mensuel'] ?? 0);
           </div>
         </div>
         <div class="receipt-preview" style="margin-top:0;text-align:center">
-          <img src="<?= e(asset('assets/logo/logotype-sombre.svg')) ?>" alt="Mboté Gestion" style="height:22px;margin:0 auto 8px;display:block">
+          <img src="<?= e(asset('assets/logo/logotype-clair.svg')) ?>" alt="Mboté Gestion" style="height:22px;margin:0 auto 8px;display:block">
           <div style="font-family:var(--font-display);font-weight:800;font-size:16px;letter-spacing:-.02em"><?= e($nom !== '' ? $nom : 'Nom de la boutique') ?></div>
           <div class="muted text-small" style="margin-top:2px"><?= e($adresse !== '' ? $adresse : 'Adresse de la boutique') ?></div>
           <?php if ($telephone !== ''): ?><div class="muted text-small">Tél. : <?= e($telephone) ?></div><?php endif; ?>
@@ -101,7 +101,7 @@ $objectif = (int) ($boutique['objectif_mensuel'] ?? 0);
         <div class="card-title mb-12"><?= icone('zap') ?> Objectif mensuel</div>
         <div class="limit-row"><span>Objectif paramétré</span><b><?= e(fcfa($objectif)) ?></b></div>
         <div class="progress <?= $objectif > 0 ? '' : 'warn' ?>"><span style="width: <?= $objectif > 0 ? 100 : 0 ?>%"></span></div>
-        <div class="form-hint" style="margin-top:8px"><?= icone('info') ?> Le tableau de bord compare automatiquement le chiffre d'affaires du mois en cours à cet objectif et affiche la progression.</div>
+        <div class="form-hint" style="margin-top:8px"><?= icone('info') ?> La barre latérale compare automatiquement le chiffre d'affaires du mois en cours à cet objectif et affiche la progression.</div>
       </article>
 
       <article class="card card-pad">

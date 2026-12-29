@@ -150,7 +150,7 @@ $flashIcons = ['success' => 'circle-check', 'error' => 'alert', 'info' => 'info'
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
         <div class="crumb">
-          <?= icone('grid') ?> <span class="crumb-root">Espace de gestion</span>
+          <span class="crumb-root">Espace de gestion</span>
           <?= icone('chev-right') ?>
           <b><?= e($title) ?></b>
         </div>
@@ -161,7 +161,6 @@ $flashIcons = ['success' => 'circle-check', 'error' => 'alert', 'info' => 'info'
           <input type="hidden" name="action" value="index">
           <?= icone('search') ?>
           <input type="text" name="q" placeholder="Rechercher un produit, un code…" aria-label="Rechercher un produit" value="">
-          <kbd>Entrée</kbd>
         </form>
         <a class="icon-btn" href="<?= e(url('stock')) ?>" title="<?= $nbAlertes > 0 ? $nbAlertes . ' produit(s) en alerte de stock' : 'Aucune alerte de stock' ?>" aria-label="Alertes de stock">
           <?= icone('bell') ?><?php if ($nbAlertes > 0): ?><span class="dot"></span><?php endif; ?>
