@@ -49,7 +49,7 @@ $edition = now_sql();
   <!-- En-tête -->
   <div class="sheet-head">
     <div class="sheet-shop">
-      <img src="<?= e(asset('assets/logo/logotype-sombre.svg')) ?>" alt="Mboté Gestion">
+      <img src="<?= e(asset('assets/logo/logotype-clair.svg')) ?>" alt="Mboté Gestion">
       <b><?= e($boutique['nom'] ?? '') ?></b>
       <span><?= e($boutique['adresse'] ?? '') ?><?= !empty($boutique['telephone']) ? ' · Tél. : ' . e($boutique['telephone']) : '' ?></span>
     </div>

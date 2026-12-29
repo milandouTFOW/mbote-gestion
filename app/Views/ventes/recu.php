@@ -24,7 +24,7 @@ $reste = (int) $vente['reste'];
 
 <div class="ticket">
   <div class="ticket-head">
-    <img class="ticket-logo" src="<?= e(asset('assets/logo/logotype-sombre.svg')) ?>" alt="Mboté Gestion">
+    <img class="ticket-logo" src="<?= e(asset('assets/logo/logotype-clair.svg')) ?>" alt="Mboté Gestion">
     <div class="ticket-shop"><?= e($boutique['nom'] ?? '') ?></div>
     <div class="ticket-muted">
       <?= e($boutique['adresse'] ?? '') ?><br>

@@ -1,6 +1,6 @@
 <?php
 /**
- * Module 1 — Page de connexion (maquette deux colonnes).
+ * Module 1 — Page de connexion (deux colonnes : présentation sobre + formulaire).
  * @var string $login identifiant précédemment saisi
  */
 use App\Core\Csrf;
@@ -14,31 +14,13 @@ $boutique = \App\Core\Config::boutique();
       <img class="brand-logo" src="<?= e(asset('assets/logo/logotype-sombre.svg')) ?>" alt="Mboté Gestion">
     </a>
     <div class="login-hero">
-      <span class="eyebrow"><?= icone('sparkles') ?> Projet PW2 · IBanT 2026 – 2027</span>
-      <h1>La gestion de votre boutique, enfin <em>simple</em>.</h1>
+      <h1>La gestion de votre boutique, simplement.</h1>
       <p>Vendez, suivez votre stock et recouvrez vos crédits clients depuis un seul espace pensé pour les commerces de quartier au Congo.</p>
-      <div class="login-feats">
-        <div class="login-feat">
-          <span class="kpi-ico"><?= icone('cart') ?></span>
-          <b>Ventes &amp; caisse</b>
-          <span>Encaissez en espèces, Mobile Money ou à crédit en quelques secondes.</span>
-        </div>
-        <div class="login-feat">
-          <span class="kpi-ico"><?= icone('box') ?></span>
-          <b>Stock toujours juste</b>
-          <span>Des alertes automatiques avant la rupture, à chaque vente.</span>
-        </div>
-        <div class="login-feat">
-          <span class="kpi-ico"><?= icone('card') ?></span>
-          <b>Crédits maîtrisés</b>
-          <span>Chaque dette et chaque remboursement tracés, sans oubli.</span>
-        </div>
-      </div>
-      <div class="login-stats">
-        <div class="login-stat"><b>9 modules</b><span>Du produit au rapport</span></div>
-        <div class="login-stat"><b>3 rôles</b><span>Admin · Gérant · Vendeur</span></div>
-        <div class="login-stat"><b>100 % web</b><span>PC, tablette, mobile</span></div>
-      </div>
+      <ul class="login-points">
+        <li><?= icone('circle-check') ?><span><b>Ventes &amp; caisse</b> — espèces, Mobile Money ou crédit en quelques secondes.</span></li>
+        <li><?= icone('circle-check') ?><span><b>Stock toujours juste</b> — mis à jour à chaque vente, avec alertes de seuil.</span></li>
+        <li><?= icone('circle-check') ?><span><b>Crédits maîtrisés</b> — chaque dette et chaque remboursement tracés, sans oubli.</span></li>
+      </ul>
     </div>
     <div class="login-brand-foot">
       <span>Mboté Gestion © <?= e(date('Y')) ?></span>
@@ -72,12 +54,11 @@ $boutique = \App\Core\Config::boutique();
         </div>
       </div>
       <div class="login-row">
-        <span class="muted small-note"><?= icone('shield', 'icon-sm') ?> Session sécurisée · jeton CSRF</span>
         <span class="muted small-note">Mot de passe oublié ? Contactez l'administrateur.</span>
       </div>
-      <button class="btn btn-primary btn-lg btn-block" type="submit">Se connecter <?= icone('arrow-ur') ?></button>
+      <button class="btn btn-primary btn-lg btn-block" type="submit">Se connecter</button>
 
-      <div class="login-divider">ou essayer avec un compte de démonstration</div>
+      <div class="login-divider">Comptes de démonstration</div>
       <div class="demo-accounts">
         <button class="demo-acc" type="button" data-demo-login="admin" data-demo-pass="admin123">
           <b>Administrateur</b><span>admin · admin123</span>
@@ -90,8 +71,8 @@ $boutique = \App\Core\Config::boutique();
         </button>
       </div>
       <div class="login-note">
-        <?= icone('shield') ?>
-        <span><b>Comptes de démonstration.</b> Cliquez sur un profil pour pré-remplir les identifiants puis validez. Les mots de passe sont stockés hachés (<code>password_hash</code>) et chaque action est contrôlée par rôle côté serveur.</span>
+        <?= icone('info') ?>
+        <span>Cliquez sur un profil pour pré-remplir les identifiants puis validez. Les mots de passe sont stockés hachés (<code>password_hash</code>) et chaque action est contrôlée par rôle côté serveur.</span>
       </div>
     </form>
     <div class="login-copy">Mboté Gestion · <?= e($boutique['nom'] ?? '') ?> — Projet PW2</div>

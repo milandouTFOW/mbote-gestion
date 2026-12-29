@@ -76,9 +76,9 @@ $totalAchats = array_sum(array_map(static fn ($f) => (int) $f['total_achats'], $
       </div>
       <?php if ($fournisseurs): ?>
         <div class="tbl-wrap">
-          <table class="tbl compact">
+          <table class="tbl compact suppliers-tbl">
             <thead>
-              <tr><th>Fournisseur</th><th>Téléphone</th><th>Adresse</th><th class="num">Appros</th><th class="num">Total achats</th><th class="col-actions">Actions</th></tr>
+              <tr><th>Fournisseur</th><th>Téléphone</th><th>Adresse</th><th class="num">Achats</th><th class="col-actions">Actions</th></tr>
             </thead>
             <tbody>
               <?php foreach ($fournisseurs as $f): $nb = (int) $f['nb_appro']; ?>
@@ -92,13 +92,15 @@ $totalAchats = array_sum(array_map(static fn ($f) => (int) $f['total_achats'], $
                   <td class="nowrap"><?= e($f['telephone'] ?: '—') ?></td>
                   <td class="wrap muted"><?= e($f['adresse'] ?: '—') ?></td>
                   <td class="num">
-                    <?php if ($nb > 0): ?>
-                      <a class="link" href="<?= e(url('approvisionnements', 'index', ['fournisseur_id' => $f['id']])) ?>"><?= $nb ?></a>
-                    <?php else: ?>
-                      <span class="soft">0</span>
-                    <?php endif; ?>
+                    <div><?= e(fcfa($f['total_achats'])) ?></div>
+                    <div class="cell-sub">
+                      <?php if ($nb > 0): ?>
+                        <a class="link" href="<?= e(url('approvisionnements', 'index', ['fournisseur_id' => $f['id']])) ?>" title="Voir les approvisionnements de ce fournisseur"><?= $nb ?> appro<?= $nb > 1 ? 's' : '' ?></a>
+                      <?php else: ?>
+                        aucun appro
+                      <?php endif; ?>
+                    </div>
                   </td>
-                  <td class="num"><?= e(fcfa($f['total_achats'])) ?></td>
                   <td class="col-actions">
                     <div class="row-actions">
                       <a class="act-btn" href="<?= e(url('fournisseurs', 'index', ['id' => $f['id']])) ?>" title="Modifier"><?= icone('edit') ?></a>

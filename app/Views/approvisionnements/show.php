@@ -62,7 +62,7 @@ $totalArticles = array_sum(array_map(static fn ($l) => (int) $l['quantite'], $li
                       <?= produit_thumb($l['image'] ?? null, (string) $l['designation']) ?>
                       <div>
                         <div class="cell-title"><a class="link" href="<?= e(url('produits', 'edit', ['id' => $l['produit_id']])) ?>" style="color:inherit"><?= e($l['designation']) ?></a></div>
-                        <div class="cell-sub"><?= e($l['code']) ?> · <?= e($l['unite']) ?> · prix de vente actuel <?= e(fcfa($l['prix_vente'])) ?></div>
+                        <div class="cell-sub"><?= e($l['code']) ?> · <?= e($l['unite']) ?> · prix de vente actuel <span style="white-space:nowrap"><?= e(fcfa($l['prix_vente'])) ?></span></div>
                       </div>
                     </div>
                   </td>

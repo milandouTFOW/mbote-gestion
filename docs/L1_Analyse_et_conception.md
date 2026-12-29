@@ -585,25 +585,25 @@ Le détail exact est dans `database/seed.sql` et `docs/L3_Jeu_de_donnees.md`.
 
 ## 9. Maquettes des principaux écrans
 
-Les maquettes validées (design system bleu, Sora + Plus Jakarta Sans, logo « mboté gestion ») ont été **implémentées fidèlement** : les captures ci-dessous sont celles de l'application finale.
+La maquette initiale a fait l'objet d'une **passe de sobriété** avant livraison : palette de gris neutres, un seul bleu d'action (`#0E4EB2`), couleurs vives réservées aux statuts, cartes plates sans ombre, typographie unique Plus Jakarta Sans (polices locales), **barre latérale bleu foncé (`#011F65`) conservée** comme repère de marque et logo « mboté gestion ». Les captures ci-dessous sont celles de l'application finale.
 
 ### 9.1. Connexion
 
 ![Écran de connexion](captures/01-connexion.png)
 
-Comptes de démonstration cliquables, affichage œil du mot de passe, message d'erreur générique.
+Panneau bleu de présentation à gauche, formulaire épuré à droite, comptes de démonstration cliquables, affichage œil du mot de passe, message d'erreur générique.
 
 ### 9.2. Tableau de bord (Administrateur / Gérant)
 
 ![Tableau de bord](captures/02-tableau-de-bord.png)
 
-KPI : CA du jour, ventes du jour, crédits en cours, produits en alerte ; courbe du CA sur 7 jours ; modes de règlement ; dernier ventes ; objectif mensuel ; produits à réapprovisionner.
+4 indicateurs (CA du jour, ventes du jour, crédits en cours, produits en alerte) ; courbe du CA sur 7 jours avec marge brute et bénéfice net du jour en pied de carte ; modes de règlement ; dernières ventes ; carte « À surveiller » regroupant les produits à réapprovisionner et les crédits clients. L'objectif mensuel est affiché dans la jauge « Objectif du mois » de la barre latérale.
 
 ### 9.3. Caisse (point de vente)
 
 ![Caisse — grille produits](captures/05-caisse.png)
 
-Grille de produits avec photos réelles, stock affiché, catégories, recherche nom / code / code-barres, bouton Scanner.
+Grille de produits avec photos réelles sur vignette neutre, prix de vente et stock restant affichés sous chaque produit, catégories, recherche nom / code / code-barres, bouton Scanner, mention « Caisse ouverte » et nombre de produits disponibles.
 
 ![Caisse — panier avec mode espèces](captures/06-caisse-panier.png)
 

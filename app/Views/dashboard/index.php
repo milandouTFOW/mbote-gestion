@@ -1,6 +1,9 @@
 <?php
 /**
- * Module 9 — Tableau de bord.
+ * Module 9 — Tableau de bord (version sobre).
+ * 4 indicateurs clés, la courbe du chiffre d'affaires, les modes de règlement,
+ * les dernières ventes et un panneau « À surveiller » (stock + créances).
+ * L'objectif mensuel reste affiché en permanence dans la barre latérale.
  * Variables : $user, $jour, $veille, $trend, $credits, $statsClients, $alerte, $statsProduits,
  *             $modesJour, $dernieres, $serie7, $totalSemaine, $objectif, $caMois, $progression,
  *             $beneficeJour, $nomBoutique, $endettes, $prenom.
@@ -19,17 +22,20 @@ foreach ($serie7 as $i => $pt) {
         'today' => $i === $n - 1,
     ];
 }
-$modeColors = ['especes' => '#0E4EB2', 'mobile' => '#2078CF', 'credit' => '#B45309'];
-$modeBg = ['especes' => ['var(--brand-100)', 'var(--brand-700)'], 'mobile' => ['var(--blue-bg)', 'var(--blue-ink)'], 'credit' => ['var(--violet-bg)', 'var(--violet-ink)']];
+// Palette sobre : un bleu principal, un bleu clair, un ambre pour le crédit.
+$modeColors = ['especes' => '#1F4E9C', 'mobile' => '#7FA6DC', 'credit' => '#C2842A'];
 $totalJour = (int) $jour['ca'];
+$margeJour = (int) $jour['marge'];
 $estAdmin = ($user['role'] ?? '') === 'administrateur';
 $estGerant = ($user['role'] ?? '') === 'gerant';
+$alertesListe = array_slice($alerte, 0, 4);
+$endettesListe = array_slice($endettes, 0, 4);
 ?>
 <section class="screen active">
   <div class="page-head">
     <div>
-      <h1>Mboté, <?= e($prenom ?? '') ?> <span class="wave">👋</span> <span class="live-pill"><i></i> Boutique ouverte</span></h1>
-      <p><?= e(date_long_fr()) ?> · <?= e($nomBoutique) ?> — voici ce qui se passe aujourd'hui.</p>
+      <h1>Mboté, <?= e($prenom ?? '') ?> <span class="live-pill"><i></i> Boutique ouverte</span></h1>
+      <p><?= e(date_long_fr()) ?> · <?= e($nomBoutique) ?> — voici l'activité du jour.</p>
     </div>
     <div class="head-actions">
       <?php if ($estAdmin || $estGerant): ?>
@@ -41,11 +47,8 @@ $estGerant = ($user['role'] ?? '') === 'gerant';
 
   <!-- ============ Indicateurs clés ============ -->
   <div class="kpi-grid">
-    <article class="card kpi tone-green">
-      <div class="kpi-top">
-        <span class="kpi-label">Chiffre d'affaires du jour</span>
-        <span class="kpi-ico"><?= icone('wallet') ?></span>
-      </div>
+    <article class="card kpi">
+      <div class="kpi-top"><span class="kpi-label">Chiffre d'affaires du jour</span></div>
       <div class="kpi-value"><?= e(num($jour['ca'])) ?> <small>FCFA</small></div>
       <div class="kpi-foot">
         <?php if ($trend === null): ?>
@@ -58,43 +61,35 @@ $estGerant = ($user['role'] ?? '') === 'gerant';
       </div>
     </article>
 
-    <article class="card kpi tone-blue">
-      <div class="kpi-top">
-        <span class="kpi-label">Ventes du jour</span>
-        <span class="kpi-ico"><?= icone('cart') ?></span>
-      </div>
+    <article class="card kpi">
+      <div class="kpi-top"><span class="kpi-label">Ventes du jour</span></div>
       <div class="kpi-value"><?= (int) $jour['nb_ventes'] ?> <small>vente<?= (int) $jour['nb_ventes'] > 1 ? 's' : '' ?></small></div>
       <div class="kpi-foot">
-        <span class="badge badge-blue"><span class="dot"></span> <?= (int) $jour['nb_comptant'] ?> comptant</span>
-        <?= (int) $jour['nb_credit'] ?> à crédit · <?= (int) $jour['articles'] ?> article<?= (int) $jour['articles'] > 1 ? 's' : '' ?>
+        <span><b><?= (int) $jour['nb_comptant'] ?></b> comptant</span> ·
+        <span><?= (int) $jour['nb_credit'] ?> à crédit</span> ·
+        <span><?= (int) $jour['articles'] ?> article<?= (int) $jour['articles'] > 1 ? 's' : '' ?></span>
       </div>
     </article>
 
-    <article class="card kpi tone-violet">
-      <div class="kpi-top">
-        <span class="kpi-label">Crédits en cours</span>
-        <span class="kpi-ico"><?= icone('card') ?></span>
-      </div>
+    <article class="card kpi">
+      <div class="kpi-top"><span class="kpi-label">Crédits en cours</span></div>
       <div class="kpi-value"><?= e(num($credits['total'])) ?> <small>FCFA</small></div>
       <div class="kpi-foot">
-        <span class="badge badge-amber"><span class="dot"></span> <?= (int) $statsClients['debiteurs'] ?> client<?= (int) $statsClients['debiteurs'] > 1 ? 's' : '' ?> débiteur<?= (int) $statsClients['debiteurs'] > 1 ? 's' : '' ?></span>
-        <?= (int) $credits['nb'] ?> vente<?= (int) $credits['nb'] > 1 ? 's' : '' ?> non soldée<?= (int) $credits['nb'] > 1 ? 's' : '' ?>
+        <span><?= (int) $statsClients['debiteurs'] ?> client<?= (int) $statsClients['debiteurs'] > 1 ? 's' : '' ?> débiteur<?= (int) $statsClients['debiteurs'] > 1 ? 's' : '' ?></span> ·
+        <span><?= (int) $credits['nb'] ?> vente<?= (int) $credits['nb'] > 1 ? 's' : '' ?> non soldée<?= (int) $credits['nb'] > 1 ? 's' : '' ?></span>
       </div>
     </article>
 
-    <article class="card kpi tone-amber">
-      <div class="kpi-top">
-        <span class="kpi-label">Produits en alerte</span>
-        <span class="kpi-ico"><?= icone('alert') ?></span>
-      </div>
+    <article class="card kpi">
+      <div class="kpi-top"><span class="kpi-label">Produits en alerte</span></div>
       <div class="kpi-value"><?= (int) $statsProduits['alerte'] ?> <small>produit<?= (int) $statsProduits['alerte'] > 1 ? 's' : '' ?></small></div>
       <div class="kpi-foot">
         <?php if ((int) $statsProduits['alerte'] > 0): ?>
-          <span class="badge badge-amber"><span class="dot"></span> Seuil atteint</span>
-          <?php if ((int) $statsProduits['rupture'] > 0): ?><span class="muted"><?= (int) $statsProduits['rupture'] ?> en rupture</span><?php endif; ?>
+          <span class="trend warn">Seuil atteint</span>
+          <?php if ((int) $statsProduits['rupture'] > 0): ?><span>· <?= (int) $statsProduits['rupture'] ?> en rupture</span><?php endif; ?>
           <a class="link" href="<?= e(url('stock')) ?>">Voir le stock <?= icone('chev-right') ?></a>
         <?php else: ?>
-          <span class="badge badge-green"><span class="dot"></span> Stocks suffisants</span>
+          <span class="trend up">Stocks suffisants</span>
         <?php endif; ?>
       </div>
     </article>
@@ -108,12 +103,15 @@ $estGerant = ($user['role'] ?? '') === 'gerant';
           <div class="card-title">Évolution du chiffre d'affaires</div>
           <div class="card-sub">7 derniers jours · <?= e(num($totalSemaine)) ?> FCFA encaissés</div>
         </div>
-        <div class="chart-legend">
-          <span><i class="legend-dot" style="background:#0E4EB2"></i>Chiffre d'affaires</span>
-        </div>
       </div>
       <div class="chart-box">
         <svg id="chartRevenue" viewBox="0 0 720 200" role="img" aria-label="Évolution du chiffre d'affaires sur 7 jours"></svg>
+      </div>
+      <div class="chart-foot">
+        <span>Marge brute du jour : <b><?= e(fcfa($margeJour)) ?></b></span>
+        <span>Bénéfice net du jour : <b class="<?= (int) $beneficeJour < 0 ? 'text-danger' : '' ?>"><?= e(fcfa($beneficeJour)) ?></b></span>
+        <span class="sep"></span>
+        <span>Bénéfice net = marge brute − dépenses du jour (RG10)</span>
       </div>
       <script type="application/json" id="dataSerie7"><?= json_encode($chartSerie, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
     </article>
@@ -124,7 +122,6 @@ $estGerant = ($user['role'] ?? '') === 'gerant';
           <div class="card-title">Modes de règlement</div>
           <div class="card-sub">Répartition du chiffre d'affaires du jour</div>
         </div>
-        <span class="badge badge-gray"><?= (int) $jour['nb_ventes'] ?> vente<?= (int) $jour['nb_ventes'] > 1 ? 's' : '' ?></span>
       </div>
       <?php if ($modesJour): ?>
         <div class="donut-wrap">
@@ -138,10 +135,9 @@ $estGerant = ($user['role'] ?? '') === 'gerant';
             <?php foreach ($modesJour as $m):
                 $mode = (string) $m['mode'];
                 $part = $totalJour > 0 ? (int) round((int) $m['ca'] / $totalJour * 100) : 0;
-                [$bg, $fg] = $modeBg[$mode] ?? ['#F0F3F8', '#4A5675'];
             ?>
               <div class="legend-row">
-                <span class="lg-ico" style="background:<?= e($bg) ?>;color:<?= e($fg) ?>"><?= icone(mode_icon($mode)) ?></span>
+                <span class="lg-ico"><?= icone(mode_icon($mode)) ?></span>
                 <div>
                   <div class="lg-name"><?= e(mode_label($mode)) ?></div>
                   <div class="lg-meta"><?= (int) $m['nb'] ?> vente<?= (int) $m['nb'] > 1 ? 's' : '' ?></div>
@@ -163,7 +159,7 @@ $estGerant = ($user['role'] ?? '') === 'gerant';
     </article>
   </div>
 
-  <!-- ============ Dernières ventes + colonne latérale ============ -->
+  <!-- ============ Dernières ventes + panneau À surveiller ============ -->
   <div class="dash-row">
     <article class="card card-pad">
       <div class="card-head">
@@ -208,51 +204,23 @@ $estGerant = ($user['role'] ?? '') === 'gerant';
       <?php endif; ?>
     </article>
 
-    <div class="stack-col">
-      <!-- Objectif mensuel -->
-      <article class="card card-pad">
-        <div class="card-head" style="margin-bottom:10px">
-          <div>
-            <div class="card-title">Objectif mensuel</div>
-            <?php $moisFr = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']; ?>
-            <div class="card-sub"><?= e($moisFr[(int) date('n') - 1] . ' ' . date('Y')) ?></div>
-          </div>
-          <span class="badge <?= $progression >= 100 ? 'badge-green' : 'badge-blue' ?>"><?= $progression ?> %</span>
+    <article class="card card-pad">
+      <div class="card-head" style="margin-bottom:6px">
+        <div>
+          <div class="card-title">À surveiller</div>
+          <div class="card-sub">Stock sous seuil et créances clients</div>
         </div>
-        <div class="sum-total" style="margin:0 0 8px">
-          <span>CA du mois</span>
-          <b><?= e(num($caMois)) ?> <small>FCFA</small></b>
-        </div>
-        <div class="progress <?= $progression >= 100 ? '' : ($progression < 35 ? 'warn' : '') ?>"><span style="width: <?= max(2, $progression) ?>%"></span></div>
-        <div class="card-foot">
-          <span>Objectif : <b><?= e(fcfa($objectif)) ?></b></span>
-          <span><?= $caMois >= $objectif ? 'Objectif atteint 🎉' : 'Reste ' . e(fcfa($objectif - $caMois)) ?></span>
-        </div>
-        <div class="stat-row" style="grid-template-columns:1fr 1fr; gap:10px; margin:12px 0 0">
-          <div class="fstat">
-            <span>Marge brute du jour</span>
-            <b><?= e(num($jour['marge'])) ?> <small>FCFA</small></b>
-          </div>
-          <div class="fstat <?= (int) $beneficeJour < 0 ? 'due' : '' ?>">
-            <span>Bénéfice net du jour</span>
-            <b><?= e(num($beneficeJour)) ?> <small>FCFA</small></b>
-          </div>
-        </div>
-        <div class="form-hint" style="margin-top:8px"><?= icone('info') ?> Bénéfice net = marge brute − dépenses du jour (RG10).</div>
-      </article>
+      </div>
 
-      <!-- Produits en alerte -->
-      <article class="card card-pad">
-        <div class="card-head" style="margin-bottom:6px">
-          <div>
-            <div class="card-title">Produits à réapprovisionner</div>
-            <div class="card-sub">Stock ≤ seuil d'alerte</div>
-          </div>
-          <span class="count-pill"><?= (int) $statsProduits['alerte'] ?></span>
+      <!-- Produits à réapprovisionner -->
+      <div class="watch-block">
+        <div class="watch-head">
+          <h4>Produits à réapprovisionner (<?= (int) $statsProduits['alerte'] ?>)</h4>
+          <a class="link" href="<?= e(url('stock')) ?>">Voir le stock <?= icone('chev-right') ?></a>
         </div>
-        <?php if ($alerte): ?>
+        <?php if ($alertesListe): ?>
           <div class="alert-list">
-            <?php foreach ($alerte as $p):
+            <?php foreach ($alertesListe as $p):
                 $seuil = max(1, (int) $p['seuil_alerte']);
                 $ratio = min(100, (int) round((int) $p['stock'] / $seuil * 100));
                 $crit = (int) $p['stock'] === 0 || $ratio <= 50;
@@ -265,38 +233,35 @@ $estGerant = ($user['role'] ?? '') === 'gerant';
                   <div class="stock-bar <?= $crit ? 'red' : 'amber' ?>"><span style="width: <?= max(4, $ratio) ?>%"></span></div>
                 </div>
                 <?php if ($estAdmin || $estGerant): ?>
-                  <a class="btn btn-soft btn-sm" href="<?= e(url('approvisionnements', 'create')) ?>" title="Approvisionner"><?= icone('truck') ?></a>
+                  <a class="act-btn" href="<?= e(url('approvisionnements', 'create')) ?>" title="Approvisionner"><?= icone('truck') ?></a>
                 <?php endif; ?>
               </div>
             <?php endforeach; ?>
           </div>
         <?php else: ?>
-          <div class="empty-state" style="padding:14px 8px"><?= icone('circle-check') ?><b>Tout est bien approvisionné</b>Aucun produit sous son seuil d'alerte.</div>
+          <div class="empty-state" style="padding:12px 8px 8px"><?= icone('circle-check') ?><b>Tout est bien approvisionné</b>Aucun produit sous son seuil d'alerte.</div>
         <?php endif; ?>
-      </article>
+      </div>
 
       <!-- Clients les plus endettés -->
-      <article class="card card-pad">
-        <div class="card-head" style="margin-bottom:6px">
-          <div>
-            <div class="card-title">Clients les plus endettés</div>
-            <div class="card-sub">Créances à recouvrer en priorité</div>
-          </div>
+      <div class="watch-block">
+        <div class="watch-head">
+          <h4>Clients à recouvrer (<?= (int) $statsClients['debiteurs'] ?>)</h4>
           <a class="link" href="<?= e(url('clients')) ?>">Tous <?= icone('chev-right') ?></a>
         </div>
-        <?php if ($endettes): ?>
+        <?php if ($endettesListe): ?>
           <div class="alert-list">
-            <?php foreach ($endettes as $c):
+            <?php foreach ($endettesListe as $c):
                 $wa = wa_link($c['telephone'] ?? '', message_rappel($c));
             ?>
               <div class="alert-item">
-                <span class="avatar <?= e(avatar_class($c['id'])) ?>"><?= e(initiales((string) $c['nom'])) ?></span>
+                <span class="avatar"><?= e(initiales((string) $c['nom'])) ?></span>
                 <div class="alert-info">
                   <b><?= e($c['nom']) ?></b>
                   <span><?= e($c['quartier'] ?: 'Quartier non renseigné') ?> · plafond <?= e(num($c['plafond_credit'])) ?> FCFA</span>
                 </div>
                 <div class="right">
-                  <div class="cell-strong text-amber"><?= e(num($c['dette'])) ?> FCFA</div>
+                  <div class="cell-strong"><?= e(num($c['dette'])) ?> FCFA</div>
                   <div class="row-actions">
                     <?php if ($wa): ?><a class="act-btn act-wa" href="<?= e($wa) ?>" target="_blank" rel="noopener" title="Rappel WhatsApp"><?= icone('message') ?></a><?php endif; ?>
                     <a class="act-btn" href="<?= e(url('clients', 'show', ['id' => $c['id']])) ?>" title="Fiche client"><?= icone('eye') ?></a>
@@ -306,9 +271,9 @@ $estGerant = ($user['role'] ?? '') === 'gerant';
             <?php endforeach; ?>
           </div>
         <?php else: ?>
-          <div class="empty-state" style="padding:14px 8px"><?= icone('users') ?><b>Aucune dette en cours</b>Tous les clients sont à jour.</div>
+          <div class="empty-state" style="padding:12px 8px 8px"><?= icone('users') ?><b>Aucune dette en cours</b>Tous les clients sont à jour.</div>
         <?php endif; ?>
-      </article>
-    </div>
+      </div>
+    </article>
   </div>
 </section>
